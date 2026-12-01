@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment Receipt | TravelEase</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            color: white;
+            background:
+                linear-gradient(rgba(8, 20, 38, 0.82), rgba(8, 20, 38, 0.92)),
+                url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1920&q=85');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .receipt-card {
+            width: 100%;
+            max-width: 680px;
+            padding: 42px 38px;
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 23px;
+            background: rgba(255,255,255,0.13);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.3);
+        }
+
+        .success-icon {
+            width: 75px;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: rgba(65,220,145,0.2);
+            border: 2px solid #76f0b0;
+            color: #76f0b0;
+            font-size: 42px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .brand {
+            color: #9ccaff;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .message {
+            color: #d6e5f3;
+            line-height: 1.6;
+        }
+
+        .receipt-section {
+            padding: 23px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .receipt-section h3 {
+            margin-bottom: 18px;
+            font-size: 17px;
+            color: #ffffff;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 15px 0;
+            color: #d6e5f3;
+            font-size: 14px;
+        }
+
+        .detail-row strong {
+            color: white;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            margin: 17px 0;
+        }
+
+        .amount {
+            color: #8fffc2 !important;
+            font-size: 23px;
+        }
+
+        .confirmed {
+            color: #8fffc2 !important;
+        }
+
+        .transaction {
+            color: #a9d4ff !important;
+            font-size: 13px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 23px;
+            border: none;
+            border-radius: 25px;
+            background: white;
+            color: #142b45;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background: #dcecff;
+            transform: translateY(-2px);
+        }
+
+        .secondary-btn {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.4);
+            color: white;
+        }
+
+        .secondary-btn:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        .demo-label {
+            margin-top: 25px;
+            color: #d6e5f3;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        @media (max-width: 480px) {
+            .receipt-card {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .detail-row {
+                font-size: 12px;
+            }
+        }
+
+        @media print {
+            body {
+                display: block;
+                min-height: auto;
+                padding: 0;
+                background: white;
+                color: #142b45;
+            }
+
+            .receipt-card {
+                max-width: 100%;
+                border: 1px solid #cccccc;
+                border-radius: 0;
+                box-shadow: none;
+                background: white;
+                color: #142b45;
+                backdrop-filter: none;
+            }
+
+            .header h1,
+            .receipt-section h3,
+            .detail-row strong {
+                color: #142b45;
+            }
+
+            .message,
+            .detail-row,
+            .demo-label {
+                color: #444444;
+            }
+
+            .receipt-section {
+                background: #f5f7fa;
+                border: 1px solid #dddddd;
+            }
+
+            .amount,
+            .confirmed,
+            .transaction {
+                color: #14784b !important;
+            }
+
+            .success-icon {
+                color: #14784b;
+                border-color: #14784b;
+                background: #e8f8ef;
+            }
+
+            .buttons {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="receipt-card">
+
+    <div class="header">
+
+        <div class="brand">TRAVELEASE</div>
+
+        <div class="success-icon">✓</div>
+
+        <h1>Payment Successful!</h1>
+
+        <p class="message">
+            Congratulations! Your simulated payment has been
+            successfully recorded and your booking is confirmed.
+        </p>
+
+    </div>
+
+    <div class="receipt-section">
+
+        <h3>Transaction Details</h3>
+
+        <div class="detail-row">
+            <span>Transaction ID</span>
+            <strong class="transaction"
+                    th:text="${payment.transactionReference}">
+            </strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Payment Date</span>
+            <strong th:text="${payment.paymentDate}"></strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Payment Method</span>
+            <strong th:text="${payment.paymentMethod}"></strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Payment Status</span>
+            <strong class="confirmed"
+                    th:text="${payment.paymentStatus}">
+            </strong>
+        </div>
+
+    </div>
+
+    <div class="receipt-section">
+
+        <h3>Travel Booking Details</h3>
+
+        <div class="detail-row">
+            <span>Booking ID</span>
+            <strong th:text="${'#' + payment.booking.id}"></strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Travel Package</span>
+            <strong th:text="${payment.booking.packageName}"></strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Destination</span>
+            <strong th:text="${payment.booking.destination != null ? payment.booking.destination : 'Not specified'}"></strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Duration</span>
+            <strong th:text="${payment.booking.duration}"></strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Travel Date</span>
+            <strong th:text="${payment.booking.travelDate}"></strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Number of Travellers</span>
+            <strong th:text="${payment.booking.travelers}"></strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Booking Status</span>
+            <strong class="confirmed"
+                    th:text="${payment.booking.status}">
+            </strong>
+        </div>
+
+        <hr class="divider">
+
+        <div class="detail-row">
+            <span>Total Amount Paid</span>
+            <strong class="amount"
+                    th:text="${'$' + #numbers.formatDecimal(payment.amount, 1, 2)}">
+            </strong>
+        </div>
+
+    </div>
+
+    <div class="buttons">
+
+        <button type="button" class="btn" onclick="window.print()">
+            Print / Save as PDF
+        </button>
+
+        <a th:href="@{/my-bookings}" class="btn secondary-btn">
+            My Bookings
+        </a>
+
+        <a th:href="@{/dashboard}" class="btn secondary-btn">
+            Dashboard
+        </a>
+
+    </div>
+
+    <p class="demo-label">
+        This is a simulated payment receipt for the TravelEase project.
+    </p>
+
+</div>
+
+</body>
+</html>

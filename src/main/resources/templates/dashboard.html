@@ -4,9 +4,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>TravelEase - Dashboard</title>
+
     <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .destination-card {
+            overflow: hidden;
+        }
+
+        .destination-card img {
+            display: block;
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .destination-card:hover img {
+            transform: scale(1.04);
+        }
+    </style>
 </head>
+
 <body>
 
     <!-- Navigation -->
@@ -20,81 +51,226 @@
 
         <!-- Welcome -->
         <section class="welcome-card">
-            <h1>Welcome, <span th:text="${userName}">User</span>!</h1>
-            <p class="welcome-tagline">Your next adventure starts here.</p>
+            <h1>
+                Welcome, <span th:text="${userName}">User</span>!
+            </h1>
+
+            <p class="welcome-tagline">
+                Your next adventure starts here.
+            </p>
         </section>
 
         <!-- Quick Access -->
         <section class="dashboard-section">
+
             <h2>Quick Access</h2>
 
             <div class="dashboard-grid">
 
                 <div class="dashboard-card">
                     <h3>Explore Destinations</h3>
-                    <p>Discover beautiful places for your next trip.</p>
-                    <a th:href="@{/booking}" class="btn">Explore Now</a>
+
+                    <p>
+                        Discover beautiful places for your next trip.
+                    </p>
+
+                    <a href="#popular-destinations" class="btn">
+                        Explore Now
+                    </a>
                 </div>
 
                 <div class="dashboard-card">
                     <h3>Travel Packages</h3>
-                    <p>Find exciting packages for your holidays.</p>
-                    <a th:href="@{/booking}" class="btn">View Packages</a>
+
+                    <p>
+                        Find exciting packages for your holidays.
+                    </p>
+
+                    <a th:href="@{/booking}" class="btn">
+                        View Packages
+                    </a>
                 </div>
 
                 <div class="dashboard-card">
                     <h3>My Bookings</h3>
-                    <p>View and manage your travel reservations.</p>
-                    <a href="#booking-history" class="btn">View My Bookings</a>
+
+                    <p>
+                        View and manage your travel reservations.
+                    </p>
+
+                    <a th:href="@{/my-bookings}" class="btn">
+                        View My Bookings
+                    </a>
                 </div>
 
             </div>
         </section>
 
         <!-- Popular Destinations -->
-        <section class="dashboard-section">
+        <section class="dashboard-section"
+                 id="popular-destinations">
 
             <h2>Explore Popular Destinations</h2>
+
             <p class="section-subtitle">
-                Discover amazing places and plan your next adventure.
+                Discover amazing places, beautiful landscapes
+                and plan your next unforgettable adventure.
             </p>
 
             <div class="destination-grid">
 
+                <!-- Kashmir -->
                 <div class="destination-card">
-                    <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1000&q=85"
-                        alt="Goa Beach">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1614056965546-42fbe24eb36c?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+                        alt="Dal Lake in Kashmir"
+                        loading="lazy">
 
                     <div class="destination-info">
+
+                        <h3>Kashmir, India</h3>
+
+                        <p>
+                            Experience beautiful valleys, peaceful
+                            Dal Lake and breathtaking Himalayan views.
+                        </p>
+
+                        <a th:href="@{/booking(destination='Kashmir')}"
+                           class="destination-link">
+                            Explore Kashmir →
+                        </a>
+
+                    </div>
+                </div>
+
+                <!-- Manali -->
+                <div class="destination-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1685795361557-7842f41c8977?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+                        alt="Snow-covered mountains in Manali"
+                        loading="lazy">
+
+                    <div class="destination-info">
+
+                        <h3>Manali, India</h3>
+
+                        <p>
+                            Enjoy snow-covered mountains, scenic valleys
+                            and exciting mountain adventures.
+                        </p>
+
+                        <a th:href="@{/booking(destination='Manali')}"
+                           class="destination-link">
+                            Explore Manali →
+                        </a>
+
+                    </div>
+                </div>
+
+                <!-- Goa -->
+                <div class="destination-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1727193120023-12c48606b803?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+                        alt="Palolem Beach in Goa"
+                        loading="lazy">
+
+                    <div class="destination-info">
+
                         <h3>Goa, India</h3>
-                        <p>Enjoy golden beaches, beautiful sunsets and relaxing holidays.</p>
-                        <a th:href="@{/booking}" class="destination-link">Explore Goa →</a>
+
+                        <p>
+                            Enjoy golden beaches, palm trees,
+                            beautiful sunsets and relaxing holidays.
+                        </p>
+
+                        <a th:href="@{/booking(destination='Goa')}"
+                           class="destination-link">
+                            Explore Goa →
+                        </a>
+
                     </div>
                 </div>
 
+                <!-- Jaipur -->
                 <div class="destination-card">
-                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85"
-                        alt="Himalayan Mountains">
+
+                    <img
+                        src="https://www.thehillgypsy.com/wp-content/uploads/2023/09/j1.jpg"
+                        alt="Hawa Mahal in Jaipur"
+                        loading="lazy">
 
                     <div class="destination-info">
-                        <h3>Himalayas, India</h3>
-                        <p>Experience breathtaking mountains and exciting adventures.</p>
-                        <a th:href="@{/booking}" class="destination-link">Explore Mountains →</a>
+
+                        <h3>Jaipur, India</h3>
+
+                        <p>
+                            Explore royal palaces, historic forts
+                            and the beautiful Pink City.
+                        </p>
+
+                        <a th:href="@{/booking(destination='Jaipur')}"
+                           class="destination-link">
+                            Explore Jaipur →
+                        </a>
+
                     </div>
                 </div>
 
+                <!-- Kerala -->
                 <div class="destination-card">
-                    <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1000&q=85"
-                        alt="City Skyline">
+
+                    <img
+                        src="https://static.toiimg.com/img/115812747/Master.jpg"
+                        alt="Green tea plantations in Munnar Kerala"
+                        loading="lazy">
 
                     <div class="destination-info">
-                        <h3>City Holidays</h3>
-                        <p>Discover vibrant cities, famous attractions and cultures.</p>
-                        <a th:href="@{/booking}" class="destination-link">Explore Cities →</a>
+
+                        <h3>Kerala, India</h3>
+
+                        <p>
+                            Discover green tea gardens, peaceful
+                            backwaters and beautiful hill stations.
+                        </p>
+
+                        <a th:href="@{/booking(destination='Kerala')}"
+                           class="destination-link">
+                            Explore Kerala →
+                        </a>
+
+                    </div>
+                </div>
+
+                <!-- Ladakh -->
+                <div class="destination-card">
+
+                    <img
+                        src="https://blog.dookinternational.com/wp-content/uploads/2017/07/a43.jpg"
+                        alt="Pangong Lake in Ladakh"
+                        loading="lazy">
+
+                    <div class="destination-info">
+
+                        <h3>Ladakh, India</h3>
+
+                        <p>
+                            Experience crystal-clear lakes,
+                            dramatic mountains and thrilling road trips.
+                        </p>
+
+                        <a th:href="@{/booking(destination='Ladakh')}"
+                           class="destination-link">
+                            Explore Ladakh →
+                        </a>
+
                     </div>
                 </div>
 
             </div>
+
         </section>
 
         <!-- My Booking History -->
@@ -103,7 +279,7 @@
             <h2>My Booking History</h2>
 
             <div th:if="${#lists.isEmpty(bookings)}"
-                class="booking-empty">
+                 class="booking-empty">
 
                 <h3>No bookings yet!</h3>
 
@@ -118,10 +294,10 @@
             </div>
 
             <div th:unless="${#lists.isEmpty(bookings)}"
-                class="booking-history-list">
+                 class="booking-history-list">
 
                 <div class="history-card"
-                    th:each="booking : ${bookings}">
+                     th:each="booking : ${bookings}">
 
                     <div class="history-card-header">
 
@@ -130,7 +306,7 @@
                         </h3>
 
                         <span class="history-status"
-                            th:text="${booking.status}">
+                              th:text="${booking.status}">
                             PENDING_PAYMENT
                         </span>
 
@@ -139,6 +315,11 @@
                     <p>
                         Booking ID:
                         <strong th:text="${booking.id}"></strong>
+                    </p>
+
+                    <p>
+                        Destination:
+                        <strong th:text="${booking.destination != null ? booking.destination : 'Not specified'}"></strong>
                     </p>
 
                     <p>
@@ -162,7 +343,7 @@
                     </p>
 
                     <a th:href="@{/booking/confirmation/{id}(id=${booking.id})}"
-                    class="destination-link">
+                       class="destination-link">
                         View Booking Details →
                     </a>
 

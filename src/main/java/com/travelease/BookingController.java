@@ -33,53 +33,35 @@ public class BookingController {
         this.userRepository = userRepository;
     }
 
-    // @GetMapping("/booking")
-    // public String showBooking(
-    //         @RequestParam(name = "package", required = false)
-    //         String packageName,
-    //         @ModelAttribute("bookingForm") BookingForm bookingForm,
-    //         Model model) {
-
-    //     System.out.println("========== BOOKING CONTROLLER CALLED ==========");
-
-    //     if (packageName != null && !packageName.isBlank()) {
-    //         bookingForm.setPackageName(packageName);
-    //     }
-
-    //     model.addAttribute(
-    //         "packages",
-    //         bookingService.getAvailablePackages()
-    //     );
-
-    //     return "booking";
-    // }
-
     @GetMapping("/booking")
     public String showBooking(
-        @RequestParam(name = "package", required = false) String packageName,
-        @ModelAttribute("bookingForm") BookingForm bookingForm,
-        Model model) {
+            @RequestParam(name = "package", required = false)
+            String packageName,
 
-    System.out.println("STEP 1: Controller reached");
+            @RequestParam(name = "destination", required = false)
+            String destination,
 
-    if (packageName != null && !packageName.isBlank()) {
-        bookingForm.setPackageName(packageName);
+            @ModelAttribute("bookingForm")
+            BookingForm bookingForm,
+
+            Model model) {
+
+        if (packageName != null && !packageName.isBlank()) {
+            bookingForm.setPackageName(packageName);
+        }
+
+        if (destination != null && !destination.isBlank()) {
+            bookingForm.setDestination(destination);
+        }
+
+        model.addAttribute(
+                "packages",
+                bookingService.getAvailablePackages()
+        );
+
+        return "booking";
     }
 
-    System.out.println("STEP 2: Loading packages");
-
-    model.addAttribute(
-        "packages",
-        bookingService.getAvailablePackages()
-    );
-
-    System.out.println("STEP 3: Packages loaded: "
-        + bookingService.getAvailablePackages().size());
-
-    System.out.println("STEP 4: Returning booking template");
-
-    return "booking";
-    }
     @PostMapping("/booking")
     public String createBooking(
             @Valid @ModelAttribute("bookingForm")
@@ -90,20 +72,20 @@ public class BookingController {
 
         if (result.hasErrors()) {
             model.addAttribute(
-                "packages",
-                bookingService.getAvailablePackages()
+                    "packages",
+                    bookingService.getAvailablePackages()
             );
             return "booking";
         }
 
         User user = userRepository
-            .findByEmail(authentication.getName())
-            .orElseThrow();
+                .findByEmail(authentication.getName())
+                .orElseThrow();
 
         try {
             Booking booking = bookingService.createBooking(
-                user,
-                bookingForm
+                    user,
+                    bookingForm
             );
 
             return "redirect:/booking/confirmation/"
@@ -112,60 +94,58 @@ public class BookingController {
         } catch (IllegalArgumentException e) {
 
             result.rejectValue(
-                "packageName",
-                "invalid.package",
-                e.getMessage()
+                    "packageName",
+                    "invalid.package",
+                    e.getMessage()
             );
 
             model.addAttribute(
-                "packages",
-                bookingService.getAvailablePackages()
+                    "packages",
+                    bookingService.getAvailablePackages()
             );
 
             return "booking";
         }
     }
 
-    // @GetMapping("/booking/confirmation/{id}")
-    // public String bookingConfirmation(
-    //         @PathVariable Long id,
-    //         Authentication authentication,
-    //         Model model) {
+    // My Bookings page
+    @GetMapping("/my-bookings")
+    public String myBookings(
+            Authentication authentication,
+            Model model) {
 
-    //     User user = userRepository
-    //         .findByEmail(authentication.getName())
-    //         .orElseThrow();
+        User user = userRepository
+                .findByEmail(authentication.getName())
+                .orElseThrow();
 
-    //     Booking booking = bookingRepository
-    //         .findByIdAndUser_Id(id, user.getId())
-    //         .orElseThrow();
+        model.addAttribute(
+                "bookings",
+                bookingRepository
+                        .findAllByUser_IdOrderByCreatedAtDesc(
+                                user.getId()
+                        )
+        );
 
-    //     model.addAttribute("booking", booking);
+        return "my-bookings";
+    }
 
-    //     return "booking-confirmation";
-    // }
     @GetMapping("/booking/confirmation/{id}")
     public String bookingConfirmation(
             @PathVariable Long id,
             Authentication authentication,
             Model model) {
 
-        System.out.println("CONFIRMATION STEP 1: Controller reached");
-
-        User user = userRepository.findByEmail(authentication.getName()).orElseThrow();
-
-        System.out.println("CONFIRMATION STEP 2: User found");
+        User user = userRepository
+                .findByEmail(authentication.getName())
+                .orElseThrow();
 
         Booking booking = bookingRepository
                 .findByIdAndUser_Id(id, user.getId())
                 .orElseThrow();
 
-        System.out.println("CONFIRMATION STEP 3: Booking found: " + booking.getId());
-
         model.addAttribute("booking", booking);
-
-        System.out.println("CONFIRMATION STEP 4: Returning confirmation template");
 
         return "booking-confirmation";
     }
 }
+

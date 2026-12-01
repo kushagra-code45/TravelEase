@@ -21,6 +21,9 @@ public class Booking {
     @Column(nullable = false)
     private String packageName;
 
+    @Column(length = 100)
+    private String destination;
+
     @Column(nullable = false)
     private String duration;
 
@@ -72,6 +75,14 @@ public class Booking {
 
     public void setPackageName(String packageName) {
         this.packageName = packageName;
+    }
+
+    public String getDestination() {
+        return destination;
+    }
+
+    public void setDestination(String destination) {
+        this.destination = destination;
     }
 
     public String getDuration() {

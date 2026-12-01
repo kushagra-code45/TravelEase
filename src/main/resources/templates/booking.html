@@ -41,7 +41,9 @@
 
                 <label for="packageName">Select Travel Package</label>
 
-                <select id="packageName" th:field="*{packageName}" required>
+                <select id="packageName"
+                        th:field="*{packageName}"
+                        required>
 
                     <option value="">Choose a package</option>
 
@@ -55,6 +57,46 @@
                 <p class="booking-error"
                    th:if="${#fields.hasErrors('packageName')}"
                    th:errors="*{packageName}">
+                </p>
+
+            </div>
+
+            <div class="booking-field">
+
+                <label for="destination">Select Destination</label>
+
+                <select id="destination"
+                        th:field="*{destination}"
+                        required>
+
+                    <option value="">Choose your destination</option>
+
+                    <optgroup label="Popular Destinations">
+                        <option value="Kashmir">Kashmir</option>
+                        <option value="Manali">Manali</option>
+                        <option value="Goa">Goa</option>
+                        <option value="Jaipur">Jaipur</option>
+                        <option value="Kerala">Kerala</option>
+                    </optgroup>
+
+                    <optgroup label="Mountain and Adventure Destinations">
+                        <option value="Ladakh">Ladakh</option>
+                        <option value="Shimla">Shimla</option>
+                        <option value="Darjeeling">Darjeeling</option>
+                        <option value="Rishikesh">Rishikesh</option>
+                    </optgroup>
+
+                    <optgroup label="Island Destinations">
+                        <option value="Andaman and Nicobar Islands">
+                            Andaman and Nicobar Islands
+                        </option>
+                    </optgroup>
+
+                </select>
+
+                <p class="booking-error"
+                   th:if="${#fields.hasErrors('destination')}"
+                   th:errors="*{destination}">
                 </p>
 
             </div>
@@ -132,5 +174,4 @@
 
 </body>
 </html>
-
 

@@ -1,4 +1,4 @@
-<!-- 
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -12,189 +12,112 @@
 
 <body class="booking-page">
 
-<nav class="booking-nav">
-    <h2>TravelEase</h2>
+    <nav class="booking-nav">
+        <h2>TravelEase</h2>
 
-    <div>
-        <a th:href="@{/dashboard}">Dashboard</a>
-        <a th:href="@{/}">Home</a>
-    </div>
-</nav>
+        <div>
+            <a th:href="@{/dashboard}">Dashboard</a>
+            <a th:href="@{/}">Home</a>
+        </div>
+    </nav>
 
-<main class="confirmation-container">
+    <main class="confirmation-container">
 
-    <div class="confirmation-card">
+        <div class="confirmation-card">
 
-        <div class="confirmation-icon">✓</div>
+            <div class="confirmation-icon">✓</div>
 
-        <h1>Booking Details Saved!</h1>
+            <h1>Booking Details Saved!</h1>
 
-        <p class="confirmation-message">
-            Your travel booking has been successfully recorded.
-        </p>
+            <p class="confirmation-message">
+                Your travel booking has been successfully recorded.
+            </p>
 
-        <div class="confirmation-details">
+            <div class="confirmation-details">
 
-            <div>
-                <span>Booking ID</span>
-                <strong th:text="${booking.id}"></strong>
+                <div>
+                    <span>Booking ID</span>
+                    <strong th:text="${booking.id}"></strong>
+                </div>
+
+                <div>
+                    <span>Package</span>
+                    <strong th:text="${booking.packageName}"></strong>
+                </div>
+
+                <div>
+                    <span>Destination</span>
+                    <strong th:text="${booking.destination != null ? booking.destination : 'Not specified'}"></strong>
+                </div>
+
+                <div>
+                    <span>Duration</span>
+                    <strong th:text="${booking.duration}"></strong>
+                </div>
+
+                <div>
+                    <span>Travel Date</span>
+                    <strong th:text="${booking.travelDate}"></strong>
+                </div>
+
+                <div>
+                    <span>Travellers</span>
+                    <strong th:text="${booking.travelers}"></strong>
+                </div>
+
+                <div>
+                    <span>Package Rate</span>
+                    <strong>
+                        $<span th:text="${booking.packagePrice}"></span>
+                        <span th:text="${booking.priceBasis}"></span>
+                    </strong>
+                </div>
+
+                <div class="confirmation-total">
+                    <span>Total Amount</span>
+                    <strong>
+                        $<span th:text="${booking.totalPrice}"></span>
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Payment Status</span>
+                    <strong class="pending-status"
+                            th:text="${booking.status}"></strong>
+                </div>
+
             </div>
 
-            <div>
-                <span>Package</span>
-                <strong th:text="${booking.packageName}"></strong>
+            <div th:if="${booking.status == 'PENDING_PAYMENT'}">
+
+                <p class="payment-notice">
+                    Your booking is saved, but payment is still pending.
+                    Complete your payment to confirm your reservation.
+                </p>
+
+                <a th:href="@{/payment/{id}(id=${booking.id})}"
+                   class="booking-submit">
+                    Proceed to Payment →
+                </a>
+
             </div>
 
-            <div>
-                <span>Duration</span>
-                <strong th:text="${booking.duration}"></strong>
+            <div th:if="${booking.status == 'CONFIRMED'}">
+
+                <p class="payment-notice">
+                    Your payment has been completed successfully.
+                    Your travel booking is confirmed!
+                </p>
+
             </div>
 
-            <div>
-                <span>Travel Date</span>
-                <strong th:text="${booking.travelDate}"></strong>
-            </div>
-
-            <div>
-                <span>Travellers</span>
-                <strong th:text="${booking.travelers}"></strong>
-            </div>
-
-            <div>
-                <span>Package Rate</span>
-                <strong>
-                    $<span th:text="${booking.packagePrice}"></span>
-                    <span th:text="${booking.priceBasis}"></span>
-                </strong>
-            </div>
-
-            <div class="confirmation-total">
-                <span>Total Amount</span>
-                <strong>
-                    $<span th:text="${booking.totalPrice}"></span>
-                </strong>
-            </div>
-
-            <div>
-                <span>Payment Status</span>
-                <strong class="pending-status"
-                        th:text="${booking.status}">
-                </strong>
-            </div>
+            <a th:href="@{/dashboard}" class="booking-submit">
+                Go to My Dashboard
+            </a>
 
         </div>
 
-        <p class="payment-notice">
-            Your booking is saved, but payment is still pending.
-            Continue to the payment stage when it becomes available.
-        </p>
-
-        <a th:href="@{/dashboard}" class="booking-submit">
-            Go to My Dashboard
-        </a>
-
-    </div>
-
-</main>
-
-</body>
-</html>
- -->
-
-
-
-
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Booking Confirmation - TravelEase</title>
-    <link rel="stylesheet" th:href="@{/css/style.css}">
-</head>
-
-<body class="booking-page">
-
-<nav class="booking-nav">
-    <h2>TravelEase</h2>
-    <div>
-        <a th:href="@{/dashboard}">Dashboard</a>
-        <a th:href="@{/}">Home</a>
-    </div>
-</nav>
-
-<main class="confirmation-container">
-    <div class="confirmation-card">
-
-        <div class="confirmation-icon">✓</div>
-
-        <h1>Booking Details Saved!</h1>
-
-        <p class="confirmation-message">
-            Your travel booking has been successfully recorded.
-        </p>
-
-        <div class="confirmation-details">
-
-            <div>
-                <span>Booking ID</span>
-                <strong th:text="${booking.id}"></strong>
-            </div>
-
-            <div>
-                <span>Package</span>
-                <strong th:text="${booking.packageName}"></strong>
-            </div>
-
-            <div>
-                <span>Duration</span>
-                <strong th:text="${booking.duration}"></strong>
-            </div>
-
-            <div>
-                <span>Travel Date</span>
-                <strong th:text="${booking.travelDate}"></strong>
-            </div>
-
-            <div>
-                <span>Travellers</span>
-                <strong th:text="${booking.travelers}"></strong>
-            </div>
-
-            <div>
-                <span>Package Rate</span>
-                <strong>
-                    $<span th:text="${booking.packagePrice}"></span>
-                    <span th:text="${booking.priceBasis}"></span>
-                </strong>
-            </div>
-
-            <div class="confirmation-total">
-                <span>Total Amount</span>
-                <strong>
-                    $<span th:text="${booking.totalPrice}"></span>
-                </strong>
-            </div>
-
-            <div>
-                <span>Payment Status</span>
-                <strong class="pending-status"
-                        th:text="${booking.status}"></strong>
-            </div>
-
-        </div>
-
-        <p class="payment-notice">
-            Your booking is saved, but payment is still pending.
-            Continue to the payment stage when it becomes available.
-        </p>
-
-        <a th:href="@{/dashboard}" class="booking-submit">
-            Go to My Dashboard
-        </a>
-
-    </div>
-</main>
+    </main>
 
 </body>
 </html>

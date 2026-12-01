@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 @Service
 public class BookingService {
@@ -28,6 +29,19 @@ public class BookingService {
             String priceBasis,
             String description) {
     }
+
+    private static final Set<String> AVAILABLE_DESTINATIONS = Set.of(
+        "Kashmir",
+        "Manali",
+        "Goa",
+        "Jaipur",
+        "Kerala",
+        "Ladakh",
+        "Shimla",
+        "Darjeeling",
+        "Andaman and Nicobar Islands",
+        "Rishikesh"
+    );
 
     private final Map<String, PackageOption> packages = Map.of(
         "Honeymoon Special",
@@ -76,6 +90,13 @@ public class BookingService {
             );
         }
 
+        if (form.getDestination() == null
+                || !AVAILABLE_DESTINATIONS.contains(form.getDestination())) {
+            throw new IllegalArgumentException(
+                "Please select a valid travel destination."
+            );
+        }
+
         if (selected.name().equals("Honeymoon Special")
                 && form.getTravelers() != 2) {
             throw new IllegalArgumentException(
@@ -97,6 +118,7 @@ public class BookingService {
 
         booking.setUser(user);
         booking.setPackageName(selected.name());
+        booking.setDestination(form.getDestination());
         booking.setDuration(selected.duration());
         booking.setPackagePrice(selected.price());
         booking.setPriceBasis(selected.priceBasis());

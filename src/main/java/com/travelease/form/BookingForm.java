@@ -3,12 +3,20 @@ package com.travelease.form;
 
 import jakarta.validation.constraints.*;
 import org.springframework.format.annotation.DateTimeFormat;
+
 import java.time.LocalDate;
 
 public class BookingForm {
 
     @NotBlank(message = "Please select a travel package.")
     private String packageName;
+
+    @NotBlank(message = "Please select a destination.")
+    @Pattern(
+        regexp = "Kashmir|Manali|Goa|Jaipur|Kerala|Ladakh|Shimla|Darjeeling|Andaman and Nicobar Islands|Rishikesh",
+        message = "Please select a valid destination."
+    )
+    private String destination;
 
     @NotNull(message = "Please select your travel date.")
     @FutureOrPresent(message = "Travel date cannot be in the past.")
@@ -25,6 +33,14 @@ public class BookingForm {
 
     public void setPackageName(String packageName) {
         this.packageName = packageName;
+    }
+
+    public String getDestination() {
+        return destination;
+    }
+
+    public void setDestination(String destination) {
+        this.destination = destination;
     }
 
     public LocalDate getTravelDate() {
