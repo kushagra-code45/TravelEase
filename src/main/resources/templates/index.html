@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TravelEase - Your Perfect Travel Companion</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="site-header">
+        <nav class="navbar">
+
+            <a href="/" class="logo">Travel<span>Ease</span></a>
+
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#packages">Packages</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="/login" class="login-btn">Login</a>
+                <a href="/signup" class="signup-btn">Sign Up</a>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <div class="hero-content">
+                <span class="hero-tag">EXPLORE THE WORLD WITH TRAVELEASE</span>
+
+                <h1>Discover Your<br>Next Adventure</h1>
+
+                <p>
+                    Explore the world with our curated travel experiences.
+                    Your next unforgettable journey starts here.
+                </p>
+
+                <a href="#destinations" class="cta-button">
+                    Start Exploring <span>→</span>
+                </a>
+            </div>
+
+        </section>
+
+
+        <!-- Popular Destinations -->
+        <section id="destinations" class="section">
+
+            <div class="section-heading">
+                <span class="section-tag">EXPLORE THE WORLD</span>
+                <h2>Popular Destinations</h2>
+                <p>Discover amazing places and plan your next journey.</p>
+            </div>
+
+            <div class="category-grid">
+
+                <article class="category-card">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
+                         alt="Beach destination">
+
+                    <div class="card-content">
+                        <h3>Beach Getaways</h3>
+                        <p>Relax on pristine beaches around the world.</p>
+                        <div class="destination-details">
+                            <span>Maldives</span>
+                            <span>Bali</span>
+                            <span>Mauritius</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="category-card">
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"
+                         alt="Mountain adventures">
+
+                    <div class="card-content">
+                        <h3>Mountain Adventures</h3>
+                        <p>Experience thrilling mountain expeditions.</p>
+                        <div class="destination-details">
+                            <span>Swiss Alps</span>
+                            <span>Himalayas</span>
+                            <span>Rocky Mountains</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="category-card">
+                    <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=900&q=80"
+                         alt="City tours">
+
+                    <div class="card-content">
+                        <h3>City Tours</h3>
+                        <p>Explore vibrant cities and their culture.</p>
+                        <div class="destination-details">
+                            <span>Paris</span>
+                            <span>Tokyo</span>
+                            <span>New York</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="category-card">
+                    <img src="https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&w=900&q=80"
+                         alt="Cruise vacations">
+
+                    <div class="card-content">
+                        <h3>Cruise Vacations</h3>
+                        <p>Luxury cruises to exotic destinations.</p>
+                        <div class="destination-details">
+                            <span>Caribbean</span>
+                            <span>Mediterranean</span>
+                            <span>Alaska</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+
+            <!-- Featured Destinations -->
+            <div class="section-heading featured-heading">
+                <span class="section-tag">FIND YOUR EXPERIENCE</span>
+                <h2>Featured Destinations</h2>
+            </div>
+
+            <div class="category-grid">
+
+                <article class="category-card">
+                    <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80"
+                         alt="Historical tours">
+
+                    <div class="card-content">
+                        <h3>Historical Tours</h3>
+                        <p>Discover ancient civilizations and heritage sites.</p>
+                        <div class="destination-details">
+                            <span>Rome</span>
+                            <span>Athens</span>
+                            <span>Cairo</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="category-card">
+                    <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=900&q=80"
+                         alt="Nature retreats">
+
+                    <div class="card-content">
+                        <h3>Nature Retreats</h3>
+                        <p>Connect with nature in serene environments.</p>
+                        <div class="destination-details">
+                            <span>Amazon</span>
+                            <span>Serengeti</span>
+                            <span>Yellowstone</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="category-card">
+                    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=80"
+                         alt="European getaways">
+
+                    <div class="card-content">
+                        <h3>European Getaways</h3>
+                        <p>Experience the charm of European cities.</p>
+                        <div class="destination-details">
+                            <span>Barcelona</span>
+                            <span>Amsterdam</span>
+                            <span>Vienna</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="category-card">
+                    <img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=80"
+                         alt="Asian adventures">
+
+                    <div class="card-content">
+                        <h3>Asian Adventures</h3>
+                        <p>Explore the diverse cultures of Asia.</p>
+                        <div class="destination-details">
+                            <span>Bangkok</span>
+                            <span>Seoul</span>
+                            <span>Singapore</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Special Packages -->
+        <section id="packages" class="packages-section">
+
+            <div class="section-heading">
+                <span class="section-tag">TRAVEL YOUR WAY</span>
+                <h2>Special Packages</h2>
+                <p>Choose the perfect package for your next adventure.</p>
+            </div>
+
+
+            <div class="package-grid">
+
+                <!-- Honeymoon Package -->
+                <article class="package-card">
+
+                    <div class="package-label">ROMANTIC ESCAPE</div>
+
+                    <h3>Honeymoon Special</h3>
+                    <p>Romantic getaways for newlyweds.</p>
+
+                    <div class="package-details">
+                        <span>Maldives</span>
+                        <span>Bora Bora</span>
+                        <span>Santorini</span>
+                    </div>
+
+                    <div class="package-info">
+                        <div>
+                            <strong>7–14</strong>
+                            <small>Days</small>
+                        </div>
+                        <div>
+                            <strong>Couples</strong>
+                            <small>Only</small>
+                        </div>
+                        <div>
+                            <strong>5-Star</strong>
+                            <small>Hotels</small>
+                        </div>
+                    </div>
+
+                    <ul class="package-features">
+                        <li>Private Beach Access</li>
+                        <li>Couple's Spa Treatment</li>
+                        <li>Romantic Dinner Setup</li>
+                        <li>Sunset Cruise</li>
+                    </ul>
+
+                    <div class="package-price">
+                        <strong>$2,999</strong>
+                        <span>per couple</span>
+                    </div>
+
+                    <a href="/booking?package=Honeymoon%20Special"
+                       class="package-btn">Book Now →</a>
+
+                </article>
+
+
+                <!-- Family Package -->
+                <article class="package-card">
+
+                    <div class="package-label">FAMILY ADVENTURE</div>
+
+                    <h3>Family Vacation</h3>
+                    <p>Perfect packages for family bonding.</p>
+
+                    <div class="package-details">
+                        <span>Disney World</span>
+                        <span>Universal Studios</span>
+                        <span>Legoland</span>
+                    </div>
+
+                    <div class="package-info">
+                        <div>
+                            <strong>5–10</strong>
+                            <small>Days</small>
+                        </div>
+                        <div>
+                            <strong>Family</strong>
+                            <small>Size</small>
+                        </div>
+                        <div>
+                            <strong>4-Star</strong>
+                            <small>Hotels</small>
+                        </div>
+                    </div>
+
+                    <ul class="package-features">
+                        <li>Theme Park Passes</li>
+                        <li>Family Activities</li>
+                        <li>Kids Stay Free</li>
+                        <li>All-Inclusive Meals</li>
+                    </ul>
+
+                    <div class="package-price">
+                        <strong>$1,499</strong>
+                        <span>per adult</span>
+                    </div>
+
+
+                    <a th:href="@{/booking(package='Family Vacation')}"
+                        class="package-btn">Book Now →</a>   
+                </article>
+
+
+                <!-- Adventure Package -->
+                <article class="package-card">
+
+                    <div class="package-label">THRILLING JOURNEY</div>
+
+                    <h3>Adventure Tours</h3>
+                    <p>Thrilling experiences for adventure seekers.</p>
+
+                    <div class="package-details">
+                        <span>Hiking</span>
+                        <span>Scuba Diving</span>
+                        <span>Safari</span>
+                    </div>
+
+                    <div class="package-info">
+                        <div>
+                            <strong>3–7</strong>
+                            <small>Days</small>
+                        </div>
+                        <div>
+                            <strong>Small</strong>
+                            <small>Groups</small>
+                        </div>
+                        <div>
+                            <strong>Expert</strong>
+                            <small>Guides</small>
+                        </div>
+                    </div>
+
+                    <ul class="package-features">
+                        <li>Equipment Provided</li>
+                        <li>Safety Training</li>
+                        <li>Local Guides</li>
+                        <li>Adventure Insurance</li>
+                    </ul>
+
+                    <div class="package-price">
+                        <strong>$899</strong>
+                        <span>per person</span>
+                    </div>
+
+                    <a th:href="@{/booking(package='Adventure Tours')}"
+                        class="package-btn">Book Now →</a>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+
+            <div class="about-content">
+
+                <span class="section-tag">WHO WE ARE</span>
+
+                <h2>About TravelEase</h2>
+
+                <p>
+                    TravelEase is your trusted partner in creating
+                    unforgettable travel experiences. We offer:
+                </p>
+
+                <ul>
+                    <li>Curated travel packages</li>
+                    <li>24/7 customer support</li>
+                    <li>Best price guarantee</li>
+                    <li>Flexible booking options</li>
+                </ul>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <div class="footer-content">
+
+            <div class="footer-section">
+                <h3>TravelEase</h3>
+                <p>Your perfect travel companion.</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <p>Email: info@travelease.com</p>
+                <p>Phone: +1 234 567 890</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">Twitter</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 TravelEase. All rights reserved.</p>
+        </div>
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Your Trip - TravelEase</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="booking-page">
+
+<nav class="booking-nav">
+    <h2>TravelEase</h2>
+
+    <div>
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/logout}">Logout</a>
+    </div>
+</nav>
+
+<main class="booking-container">
+
+    <div class="booking-heading">
+        <h1>Book Your Next Adventure</h1>
+        <p>Choose your package and plan your next memorable journey.</p>
+    </div>
+
+    <div class="booking-form-card">
+
+        <h2>Travel Details</h2>
+
+        <form th:action="@{/booking}"
+              th:object="${bookingForm}"
+              method="post">
+
+            <div class="booking-field">
+
+                <label for="packageName">Select Travel Package</label>
+
+                <select id="packageName" th:field="*{packageName}" required>
+
+                    <option value="">Choose a package</option>
+
+                    <option th:each="travelPackage : ${packages}"
+                            th:value="${travelPackage.name()}"
+                            th:text="${travelPackage.name() + ' — $' + travelPackage.price() + ' ' + travelPackage.priceBasis() + ' (' + travelPackage.duration() + ')'}">
+                    </option>
+
+                </select>
+
+                <p class="booking-error"
+                   th:if="${#fields.hasErrors('packageName')}"
+                   th:errors="*{packageName}">
+                </p>
+
+            </div>
+
+            <div class="booking-field">
+
+                <label for="travelDate">Travel Date</label>
+
+                <input type="date"
+                       id="travelDate"
+                       th:field="*{travelDate}"
+                       required>
+
+                <p class="booking-error"
+                   th:if="${#fields.hasErrors('travelDate')}"
+                   th:errors="*{travelDate}">
+                </p>
+
+            </div>
+
+            <div class="booking-field">
+
+                <label for="travelers">Number of Travellers</label>
+
+                <select id="travelers"
+                        th:field="*{travelers}"
+                        required>
+
+                    <option th:each="number : ${#numbers.sequence(1,10)}"
+                            th:value="${number}"
+                            th:text="${number}">
+                    </option>
+
+                </select>
+
+                <p class="booking-error"
+                   th:if="${#fields.hasErrors('travelers')}"
+                   th:errors="*{travelers}">
+                </p>
+
+                <small>
+                    Honeymoon Special is available for exactly two travellers.
+                </small>
+
+            </div>
+
+            <div class="booking-note">
+
+                <h3>Before You Continue</h3>
+
+                <p>
+                    Your total amount will be calculated according to
+                    the selected package and number of travellers.
+                </p>
+
+                <p>
+                    All package prices are displayed in USD.
+                </p>
+
+            </div>
+
+            <button type="submit" class="booking-submit">
+                Confirm Booking Details
+            </button>
+
+        </form>
+
+        <a class="booking-back" th:href="@{/dashboard}">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</main>
+
+</body>
+</html>
+
+
